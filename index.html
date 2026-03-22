@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayesha Ghaznavi — Digital Growth Strategist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ee;
+    --cream: #ede8e0;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --muted: #6b6560;
+    --border: rgba(201,168,76,0.2);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; cursor: none; }
+  .cursor { width: 10px; height: 10px; background: var(--gold); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; transition: transform 0.1s ease; }
+  .cursor-ring { width: 36px; height: 36px; border: 1px solid var(--gold); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; transition: transform 0.15s ease, width 0.2s, height 0.2s, opacity 0.2s; transform: translate(-13px,-13px); opacity: 0.6; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 1000; opacity: 0.5; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 28px 60px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid transparent; transition: border-color 0.3s, background 0.3s; }
+  nav.scrolled { background: rgba(10,10,10,0.95); border-color: var(--border); backdrop-filter: blur(10px); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; letter-spacing: 0.05em; color: var(--gold); }
+  .nav-links { display: flex; gap: 40px; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 60px 80px; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 60% at 80% 50%, rgba(201,168,76,0.07) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 10% 80%, rgba(201,168,76,0.04) 0%, transparent 60%); }
+  .hero-line { position: absolute; top: 0; right: 30%; width: 1px; height: 100%; background: linear-gradient(to bottom, transparent, var(--gold), transparent); opacity: 0.15; transform: rotate(15deg) translateX(50%); }
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+  .hero-eyebrow { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 28px; display: flex; align-items: center; gap: 14px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s; }
+  .hero-eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--gold); }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(3.2rem, 7vw, 6.5rem); line-height: 1.05; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.9s ease forwards 0.4s; }
+  h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub { font-size: 1.05rem; line-height: 1.7; color: var(--muted); max-width: 520px; margin-bottom: 52px; opacity: 0; animation: fadeUp 0.9s ease forwards 0.6s; }
+  .hero-ctas { display: flex; gap: 20px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.9s ease forwards 0.8s; }
+  .btn-primary { display: inline-block; padding: 16px 36px; background: var(--gold); color: var(--black); text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.2s, transform 0.2s; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline { display: inline-block; padding: 16px 36px; border: 1px solid var(--border); color: var(--white); text-decoration: none; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; transition: border-color 0.2s, transform 0.2s; }
+  .btn-outline:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .hero-stats { position: absolute; right: 60px; bottom: 80px; display: flex; flex-direction: column; gap: 32px; opacity: 0; animation: fadeIn 1s ease forwards 1.2s; }
+  .stat { text-align: right; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--gold); line-height: 1; }
+  .stat-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+  section { padding: 120px 60px; }
+  .section-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+  .section-label::after { content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--gold); opacity: 0.5; }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; line-height: 1.15; margin-bottom: 20px; }
+
+  /* ABOUT */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; border-top: 1px solid var(--border); }
+  .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 20px; font-size: 0.95rem; }
+  .about-text p strong { color: var(--white); font-weight: 500; }
+  .about-card { background: rgba(201,168,76,0.05); border: 1px solid var(--border); padding: 36px; margin-bottom: 16px; transition: border-color 0.3s, background 0.3s; }
+  .about-card:hover { border-color: rgba(201,168,76,0.4); background: rgba(201,168,76,0.08); }
+  .about-card-icon { font-size: 1.6rem; margin-bottom: 12px; }
+  .about-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 8px; color: var(--white); }
+  .about-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  /* SERVICES */
+  .services { border-top: 1px solid var(--border); }
+  .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 70px; }
+  .services-intro { color: var(--muted); font-size: 0.95rem; line-height: 1.7; max-width: 380px; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .service-card { background: rgba(255,255,255,0.02); border: 1px solid var(--border); padding: 44px 36px; position: relative; overflow: hidden; transition: background 0.3s; cursor: default; }
+  .service-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform 0.3s ease; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { background: rgba(201,168,76,0.04); }
+  .service-num { font-family: 'Playfair Display', serif; font-size: 0.75rem; color: var(--gold); opacity: 0.6; letter-spacing: 0.1em; margin-bottom: 32px; }
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 16px; line-height: 1.3; }
+  .service-card p { color: var(--muted); font-size: 0.85rem; line-height: 1.7; margin-bottom: 24px; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--border); padding: 4px 10px; }
+
+  /* HOW */
+  .how { border-top: 1px solid var(--border); }
+  .how-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 60px; border: 1px solid var(--border); }
+  .step { padding: 44px 32px; border-right: 1px solid var(--border); }
+  .step:last-child { border-right: none; }
+  .step-num { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--gold); opacity: 0.2; line-height: 1; margin-bottom: 20px; }
+  .step h4 { font-size: 0.9rem; font-weight: 500; margin-bottom: 12px; letter-spacing: 0.05em; }
+  .step p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+  /* PORTFOLIO */
+  .portfolio { border-top: 1px solid var(--border); }
+  .portfolio-filters { display: flex; gap: 10px; flex-wrap: wrap; margin: 40px 0 48px; }
+  .filter-btn { padding: 8px 20px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-family: 'DM Sans', sans-serif; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
+  .filter-btn:hover, .filter-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.06); }
+  .case-studies-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .cs-card { background: rgba(255,255,255,0.02); border: 1px solid var(--border); padding: 48px; transition: background 0.3s; display: none; }
+  .cs-card.visible-card { display: block; }
+  .cs-card:hover { background: rgba(201,168,76,0.04); }
+  .cs-card.featured { grid-column: 1 / -1; display: none; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .cs-card.featured.visible-card { display: grid; }
+  .portfolio-tag { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .cs-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 14px; line-height: 1.3; }
+  .cs-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; margin-bottom: 28px; }
+  .result-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .result-pill { background: rgba(201,168,76,0.1); border: 1px solid var(--border); padding: 8px 16px; font-size: 0.78rem; color: var(--gold-light); }
+  .portfolio-visual { background: rgba(201,168,76,0.05); border: 1px solid var(--border); padding: 40px; }
+  .metric-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-label { font-size: 0.78rem; color: var(--muted); }
+  .metric-value { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold); }
+
+  /* TESTIMONIAL */
+  .testimonial-section { border-top: 1px solid var(--border); text-align: center; padding: 100px 60px; background: rgba(201,168,76,0.02); }
+  blockquote { font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 2.5vw, 1.9rem); font-style: italic; line-height: 1.5; max-width: 760px; margin: 0 auto 32px; color: var(--white); }
+  cite { font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); font-style: normal; }
+
+  /* CTA */
+  .cta-section { border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; min-height: 400px; }
+  .cta-left { padding: 80px 60px; background: var(--gold); color: var(--black); display: flex; flex-direction: column; justify-content: center; }
+  .cta-left h2 { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--black); margin-bottom: 24px; }
+  .cta-left p { font-size: 0.9rem; line-height: 1.7; margin-bottom: 36px; opacity: 0.8; }
+  .btn-dark { display: inline-block; padding: 16px 36px; background: var(--black); color: var(--gold); text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; transition: opacity 0.2s; align-self: flex-start; }
+  .btn-dark:hover { opacity: 0.85; }
+  .cta-right { padding: 80px 60px; display: flex; flex-direction: column; justify-content: center; }
+  .contact-list { list-style: none; }
+  .contact-list li { padding: 18px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
+  .contact-list li:last-child { border-bottom: none; }
+  .contact-list .label { color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; font-size: 0.72rem; }
+  .contact-list .value a { color: var(--white); text-decoration: none; transition: color 0.2s; display: flex; align-items: center; gap: 8px; }
+  .contact-list .value a:hover { color: var(--gold); }
+  .si { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.75; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 36px 60px; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em; }
+  .footer-socials { display: flex; gap: 24px; }
+  .footer-socials a { color: var(--muted); text-decoration: none; transition: color 0.2s; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .footer-socials a:hover { color: var(--gold); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 24px 28px; } .nav-links { display: none; }
+    section { padding: 80px 28px; } .hero { padding: 120px 28px 80px; }
+    .hero-stats { display: none; } .about { grid-template-columns: 1fr; gap: 48px; }
+    .services-grid { grid-template-columns: 1fr; } .services-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .how-steps { grid-template-columns: 1fr 1fr; } .step { border-bottom: 1px solid var(--border); }
+    .case-studies-grid { grid-template-columns: 1fr; } .cs-card.featured { grid-column: auto; grid-template-columns: 1fr; gap: 28px; }
+    .cta-section { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 16px; text-align: center; } .footer-socials { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav id="navbar">
+  <div class="nav-logo">Ayesha Ghaznavi</div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Digital Growth Strategist · Pakistan</div>
+    <h1>I build & grow<br>brands with <em>precision</em><br>& strategy.</h1>
+    <p class="hero-sub">From Meta Ads to SaaS products, AI automation to full app development — I source elite talent globally, manage every workflow, and deliver results on time.</p>
+    <div class="hero-ctas">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#contact" class="btn-outline">Work With Me</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Services Offered</div></div>
+    <div class="stat"><div class="stat-num">1hr</div><div class="stat-label">Avg. Response Time</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">On-Time Delivery</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about reveal" id="about">
+  <div class="about-text">
+    <div class="section-label">About</div>
+    <h2>Strategy-first.<br>Results-driven.</h2>
+    <p>I'm Ayesha Ghaznavi — a digital growth strategist based in Pakistan, working with clients <strong>worldwide</strong>. I don't just run campaigns or build apps. I architect complete growth systems.</p>
+    <p>What makes me different? I <strong>source and manage top-tier specialist teams</strong> for every project — developers, designers, marketers, AI engineers — ensuring expert execution across every service, delivered on time, every time.</p>
+    <p>From a simple ad campaign to a full SaaS product — I bring <strong>the right people, the right strategy, and flawless delivery.</strong></p>
+  </div>
+  <div class="about-right">
+    <div class="about-card"><div class="about-card-icon">🎯</div><h4>Expert Team Network</h4><p>I handpick vetted specialists for each project and manage delivery end-to-end — you deal with one person, get a whole team.</p></div>
+    <div class="about-card"><div class="about-card-icon">⚡</div><h4>On-Time, Every Time</h4><p>Deadlines are non-negotiable. I manage timelines rigorously so you never have to chase for updates.</p></div>
+    <div class="about-card"><div class="about-card-icon">🌍</div><h4>Global Clients, Premium Value</h4><p>World-class quality at competitive rates — the best of working with a Pakistan-based strategist with an international mindset.</p></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services reveal" id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">Services</div>
+      <h2>High-demand digital<br>services, fully managed.</h2>
+    </div>
+    <p class="services-intro">Every service is delivered by a curated specialist team — sourced, briefed, and managed by me to guarantee quality and speed.</p>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-num">01</div><h3>Meta & Google Ads</h3>
+      <p>Performance advertising that converts. From campaign architecture to creative testing and scaling — full funnel managed.</p>
+      <div class="service-tags"><span class="tag">Facebook Ads</span><span class="tag">Google Ads</span><span class="tag">Retargeting</span></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">02</div><h3>App Store Optimization</h3>
+      <p>Get your app ranking for high-traffic keywords on Google Play & App Store. More organic installs, lower CPI.</p>
+      <div class="service-tags"><span class="tag">ASO</span><span class="tag">Keyword Research</span><span class="tag">CRO</span></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">03</div><h3>SEO & Web Visibility</h3>
+      <p>Rank higher on Google with technical SEO, on-page optimization, link building, and content strategy.</p>
+      <div class="service-tags"><span class="tag">Technical SEO</span><span class="tag">Link Building</span><span class="tag">Local SEO</span></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">04</div><h3>Social Media Management</h3>
+      <p>Consistent, on-brand content across Instagram, Facebook, TikTok and LinkedIn — strategy, scheduling, and engagement.</p>
+      <div class="service-tags"><span class="tag">Instagram</span><span class="tag">TikTok</span><span class="tag">LinkedIn</span></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">05</div><h3>Content Creation</h3>
+      <p>Blogs, ad copy, product descriptions, email sequences — persuasive content that builds authority and drives action.</p>
+      <div class="service-tags"><span class="tag">Copywriting</span><span class="tag">Email Marketing</span><span class="tag">Blog Writing</span></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">06</div><h3>Mobile App Marketing</h3>
+      <p>End-to-end app growth: Google App Campaigns, ASO, user acquisition strategy, and conversion rate optimization.</p>
+      <div class="service-tags"><span class="tag">App Campaigns</span><span class="tag">UAC</span><span class="tag">Play Store</span></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">07</div><h3>App Development</h3>
+      <p>Cross-platform mobile apps built with Flutter or React Native — delivered with full store publishing and post-launch support.</p>
+      <div class="service-tags"><span class="tag">Flutter</span><span class="tag">React Native</span><span class="tag">iOS & Android</span></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">08</div><h3>SaaS Product Development</h3>
+      <p>From MVP to full product — I manage design, development, and launch of scalable web-based SaaS tools.</p>
+      <div class="service-tags"><span class="tag">MVP Build</span><span class="tag">Web App</span><span class="tag">Scalable Backend</span></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">09</div><h3>AI Automation Setup</h3>
+      <p>Automate workflows, customer support, and lead generation using custom AI agents, chatbots, and smart integrations.</p>
+      <div class="service-tags"><span class="tag">AI Agents</span><span class="tag">Chatbots</span><span class="tag">n8n / Zapier</span></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">10</div><h3>E-Commerce Management</h3>
+      <p>Full store setup, product listing optimization, ad campaigns, and conversion funnel management for Shopify, Amazon & Daraz.</p>
+      <div class="service-tags"><span class="tag">Shopify</span><span class="tag">Amazon FBA</span><span class="tag">Daraz</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="how reveal" id="process">
+  <div class="section-label">Process</div>
+  <h2>How I deliver<br>every project.</h2>
+  <div class="how-steps">
+    <div class="step"><div class="step-num">01</div><h4>Discovery Call</h4><p>We discuss your goals, gaps, budget, and timeline. I ask the right questions to define exactly what success looks like.</p></div>
+    <div class="step"><div class="step-num">02</div><h4>Strategy & Team</h4><p>I build a tailored strategy and source the best specialists from my network — matched to your exact project needs.</p></div>
+    <div class="step"><div class="step-num">03</div><h4>Execution</h4><p>I brief, manage, and quality-check the team's work. You get milestone updates — no surprises, no delays.</p></div>
+    <div class="step"><div class="step-num">04</div><h4>Deliver & Optimize</h4><p>Final delivery with full documentation. For ongoing services, I continuously optimize based on data and results.</p></div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="portfolio reveal" id="work">
+  <div class="section-label">Portfolio</div>
+  <h2>Case studies<br>& results.</h2>
+
+  <div class="portfolio-filters">
+    <button class="filter-btn active" onclick="filterCS(this,'all')">All Work</button>
+    <button class="filter-btn" onclick="filterCS(this,'marketing')">Marketing & Ads</button>
+    <button class="filter-btn" onclick="filterCS(this,'aso')">ASO & Apps</button>
+    <button class="filter-btn" onclick="filterCS(this,'dev')">Development</button>
+    <button class="filter-btn" onclick="filterCS(this,'ai')">AI & Automation</button>
+    <button class="filter-btn" onclick="filterCS(this,'ecom')">E-Commerce</button>
+  </div>
+
+  <div class="case-studies-grid" id="csGrid">
+
+    <!-- ASO: StudyTree (featured) -->
+    <div class="cs-card featured visible-card" data-cat="aso">
+      <div>
+        <div class="portfolio-tag">Case Study · ASO + CRO</div>
+        <h3>"StudyTree" Learning App</h3>
+        <p>A learning and notes app struggling with low install conversion. I redesigned the full store listing — A/B tested two screenshot sets, rewrote descriptions with benefit-driven hooks, and optimized visuals for engagement.</p>
+        <div class="result-pills">
+          <span class="result-pill">📈 CVR: 4.1% → 6.3%</span>
+          <span class="result-pill">📉 Drop-offs reduced 22%</span>
+          <span class="result-pill">⏱ Time-on-listing increased</span>
+        </div>
+      </div>
+      <div class="portfolio-visual">
+        <div style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Before → After</div>
+        <div class="metric-row"><span class="metric-label">Conversion Rate</span><span class="metric-value">4.1% → 6.3%</span></div>
+        <div class="metric-row"><span class="metric-label">Install Drop-offs</span><span class="metric-value">↓ 22%</span></div>
+        <div class="metric-row"><span class="metric-label">Screenshot Version</span><span class="metric-value">Set B (Emotional)</span></div>
+        <div class="metric-row"><span class="metric-label">Duration</span><span class="metric-value">1–3 months</span></div>
+      </div>
+    </div>
+
+    <!-- ASO: FitDaily -->
+    <div class="cs-card visible-card" data-cat="aso">
+      <div class="portfolio-tag">Case Study · Google App Campaigns</div>
+      <h3>FitDaily — Fitness Tracker App</h3>
+      <p>A fitness app with high CPI ($3.20) and poor ROAS. I restructured UAC campaigns, tightened audience targeting, and refreshed all creatives. CPI dropped 41% in 6 weeks.</p>
+      <div class="result-pills">
+        <span class="result-pill">📉 CPI: $3.20 → $1.88</span>
+        <span class="result-pill">📈 ROAS improved 2.4x</span>
+        <span class="result-pill">🚀 +3,200 installs/month</span>
+      </div>
+    </div>
+
+    <!-- Marketing: Meta Ads -->
+    <div class="cs-card visible-card" data-cat="marketing">
+      <div class="portfolio-tag">Case Study · Meta Ads</div>
+      <h3>Zara Boutique — Fashion Brand</h3>
+      <p>A local fashion brand spending PKR 50K/month on Facebook ads with zero trackable results. I rebuilt campaigns from scratch — pixel setup, lookalike audiences, retargeting. Sales doubled in 45 days.</p>
+      <div class="result-pills">
+        <span class="result-pill">📈 Sales 2x in 45 days</span>
+        <span class="result-pill">💰 ROAS: 4.8x</span>
+        <span class="result-pill">📊 CTR improved 3x</span>
+      </div>
+    </div>
+
+    <!-- Marketing: SEO -->
+    <div class="cs-card visible-card" data-cat="marketing">
+      <div class="portfolio-tag">Case Study · SEO</div>
+      <h3>LegalEase — Legal Services Platform</h3>
+      <p>A legal website stuck on page 4 for all target keywords. I ran a full technical audit, fixed Core Web Vitals, restructured content, and built 60+ quality backlinks over 3 months.</p>
+      <div class="result-pills">
+        <span class="result-pill">🏆 Page 1 for 12 keywords</span>
+        <span class="result-pill">📈 Organic traffic +180%</span>
+        <span class="result-pill">⚡ Page speed score: 91</span>
+      </div>
+    </div>
+
+    <!-- Dev: Flutter -->
+    <div class="cs-card visible-card" data-cat="dev">
+      <div class="portfolio-tag">Case Study · Flutter Development</div>
+      <h3>Smart Data Transfer — Phone Clone App</h3>
+      <p>Full Flutter app designed, developed, and published to Google Play — UI/UX, development, store listing, and ASO all handled by my team. Built and delivered in 8 weeks.</p>
+      <div class="result-pills">
+        <span class="result-pill">📱 Live on Google Play</span>
+        <span class="result-pill">⭐ 4.3 avg. rating</span>
+        <span class="result-pill">🚀 Flutter + Android</span>
+      </div>
+    </div>
+
+    <!-- Dev: SaaS -->
+    <div class="cs-card visible-card" data-cat="dev">
+      <div class="portfolio-tag">Case Study · SaaS Development</div>
+      <h3>InvoiceFlow — B2B SaaS MVP</h3>
+      <p>A startup needed an invoicing SaaS built fast. I scoped the MVP, sourced a full-stack team, managed development sprints, and delivered a working product with Stripe payment integration in 10 weeks.</p>
+      <div class="result-pills">
+        <span class="result-pill">✅ MVP in 10 weeks</span>
+        <span class="result-pill">💳 Stripe integration</span>
+        <span class="result-pill">👥 50 beta users at launch</span>
+      </div>
+    </div>
+
+    <!-- AI: Chatbot -->
+    <div class="cs-card visible-card" data-cat="ai">
+      <div class="portfolio-tag">Case Study · AI Automation</div>
+      <h3>RealtyBot — Real Estate Lead AI</h3>
+      <p>A real estate agency losing leads due to slow response. I set up an AI-powered WhatsApp chatbot that qualifies leads 24/7, syncs to their CRM, and books viewings automatically.</p>
+      <div class="result-pills">
+        <span class="result-pill">🤖 24/7 lead qualification</span>
+        <span class="result-pill">⚡ Response: 4hrs → 30sec</span>
+        <span class="result-pill">💼 CRM auto-sync live</span>
+      </div>
+    </div>
+
+    <!-- AI: Content Pipeline -->
+    <div class="cs-card visible-card" data-cat="ai">
+      <div class="portfolio-tag">Case Study · AI Workflow Setup</div>
+      <h3>ContentStudio — AI Content Pipeline</h3>
+      <p>A content agency spending 40hrs/week on manual tasks. I built an AI pipeline using n8n and GPT integrations that auto-generates briefs, drafts, and social posts from a single input.</p>
+      <div class="result-pills">
+        <span class="result-pill">⏱ 40hrs → 6hrs/week</span>
+        <span class="result-pill">📝 10x content output</span>
+        <span class="result-pill">🔁 Fully automated pipeline</span>
+      </div>
+    </div>
+
+    <!-- Ecom: Shopify -->
+    <div class="cs-card visible-card" data-cat="ecom">
+      <div class="portfolio-tag">Case Study · Shopify E-Commerce</div>
+      <h3>NaturalGlow — Skincare Brand</h3>
+      <p>A skincare brand with a poorly converting Shopify store. I redesigned product pages, optimized checkout, set up abandoned cart email sequences, and launched targeted Meta ads.</p>
+      <div class="result-pills">
+        <span class="result-pill">🛒 CVR: 0.8% → 3.1%</span>
+        <span class="result-pill">💰 Revenue +220% in 60 days</span>
+        <span class="result-pill">📧 Cart recovery: 28%</span>
+      </div>
+    </div>
+
+    <!-- Ecom: Amazon -->
+    <div class="cs-card visible-card" data-cat="ecom">
+      <div class="portfolio-tag">Case Study · Amazon FBA</div>
+      <h3>TechGear PK — Amazon UAE Seller</h3>
+      <p>A Pakistan-based seller struggling with visibility on Amazon UAE. I optimized all listings with keyword-rich titles, A+ content, and ran Sponsored Product ads to boost organic rank.</p>
+      <div class="result-pills">
+        <span class="result-pill">📦 BSR: top 5% category</span>
+        <span class="result-pill">📈 Sales 3x in 90 days</span>
+        <span class="result-pill">🌟 Reviews: 12 → 87</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<div class="testimonial-section reveal">
+  <blockquote>"Ayesha's ASO work transformed our app's visibility. The conversion rate improvement was immediate and measurable — and her team delivered everything ahead of schedule."</blockquote>
+  <cite>App Developer · Google Play</cite>
+</div>
+
+<!-- CTA + CONTACT -->
+<section class="cta-section reveal" id="contact">
+  <div class="cta-left">
+    <h2>Ready to grow your business?</h2>
+    <p>Let's talk about your goals. I'll put together the right strategy and team to make it happen — on time, on budget, no excuses.</p>
+    <a href="https://wa.me/923354469078?text=Hi%20Ayesha!%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" class="btn-dark">WhatsApp Me Now</a>
+  </div>
+  <div class="cta-right">
+    <div class="section-label" style="margin-bottom:36px;">Contact</div>
+    <ul class="contact-list">
+      <li>
+        <span class="label">WhatsApp</span>
+        <span class="value">
+          <a href="https://wa.me/923354469078?text=Hi%20Ayesha!%20I%20found%20your%20portfolio%20and%20would%20love%20to%20discuss%20a%20project." target="_blank">
+            <svg class="si" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            +92 335 446 9078
+          </a>
+        </span>
+      </li>
+      <li>
+        <span class="label">LinkedIn</span>
+        <span class="value">
+          <a href="https://www.linkedin.com/in/ayesha-khan-ghaznavi-936722243/" target="_blank">
+            <svg class="si" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            Ayesha Ghaznavi
+          </a>
+        </span>
+      </li>
+      <li>
+        <span class="label">Instagram</span>
+        <span class="value">
+          <a href="https://www.instagram.com/ayesha_ghaznavi4469/" target="_blank">
+            <svg class="si" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            @ayesha_ghaznavi4469
+          </a>
+        </span>
+      </li>
+      <li>
+        <span class="label">Fiverr</span>
+        <span class="value">
+          <a href="https://www.fiverr.com/ayesha_2005" target="_blank">fiverr.com/ayesha_2005</a>
+        </span>
+      </li>
+      <li>
+        <span class="label">Location</span>
+        <span class="value" style="color:var(--white);">Pakistan · Remote Worldwide</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Ayesha Ghaznavi</span>
+  <div class="footer-socials">
+    <a href="https://wa.me/923354469078" target="_blank">WhatsApp</a>
+    <a href="https://www.linkedin.com/in/ayesha-khan-ghaznavi-936722243/" target="_blank">LinkedIn</a>
+    <a href="https://www.instagram.com/ayesha_ghaznavi4469/" target="_blank">Instagram</a>
+    <a href="https://www.fiverr.com/ayesha_2005" target="_blank">Fiverr</a>
+  </div>
+  <span>Digital Growth Strategist</span>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => {
+    mx=e.clientX; my=e.clientY;
+    cursor.style.transform=`translate(${mx-5}px,${my-5}px)`;
+  });
+  (function animRing(){
+    rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+    ring.style.transform=`translate(${rx-18}px,${ry-18}px)`;
+    requestAnimationFrame(animRing);
+  })();
+  document.querySelectorAll('a,button,.service-card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ring.style.width='56px';ring.style.height='56px';ring.style.opacity='0.4';});
+    el.addEventListener('mouseleave',()=>{ring.style.width='36px';ring.style.height='36px';ring.style.opacity='0.6';});
+  });
+
+  // Navbar
+  window.addEventListener('scroll',()=>{ document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40); });
+
+  // Scroll reveal
+  new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); }); },{threshold:0.1})
+    .observe.call(new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); }); },{threshold:0.08}),document.body);
+  const ro = new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); }); },{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(r=>ro.observe(r));
+
+  // Filter case studies
+  function filterCS(btn, cat) {
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.cs-card').forEach(card=>{
+      const c = card.getAttribute('data-cat');
+      if(cat==='all'||c===cat){ card.classList.add('visible-card'); }
+      else { card.classList.remove('visible-card'); }
+    });
+  }
+</script>
+</body>
+</html>
